@@ -35,7 +35,6 @@
   const ua = navigator.userAgent;
   if (/iPhone|iPad/.test(ua)) document.getElementById("ios").style.display = "block";
   else if (/Android/.test(ua)) document.getElementById("android").style.display = "block";
-  // 앱이 없으면 2초 뒤 스토어 안내가 남는다
   open.addEventListener("click", () => { setTimeout(() => { document.getElementById(/iPhone|iPad/.test(ua) ? "ios" : "android").style.display = "block"; }, 2000); });
 </script>
 </main>

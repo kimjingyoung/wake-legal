@@ -32,10 +32,7 @@
   document.getElementById("code").textContent = code || "------";
   const open = document.getElementById("open");
   open.href = "wake://invite?code=" + code;
-  // Android: 플레이 스토어 설치 출처(referrer)에 코드를 실어 보낸다 — 설치 뒤 앱이 읽어 처음 화면 칸을 채운다
-  // listing=invite: 플레이 맞춤 스토어 등록정보 '친구 초대 링크'(초대 링크로 온 사람만 보는 대표 이미지·짧은 설명)
   document.getElementById("android").href = "https://play.google.com/store/apps/details?id=kr.pape.wake&listing=invite" + (code ? "&referrer=" + encodeURIComponent("invite=" + code) : "");
-  // iPhone: App Store 로 가기 전에 이 링크를 복사해 둔다 — 앱 처음 화면의 '복사한 초대 코드 넣기'가 읽는다
   const ios = document.getElementById("ios");
   ios.addEventListener("click", (e) => {
     if (!code || !navigator.clipboard) return;
@@ -46,7 +43,6 @@
   const ua = navigator.userAgent;
   if (/iPhone|iPad/.test(ua)) document.getElementById("ios").style.display = "block";
   else if (/Android/.test(ua)) document.getElementById("android").style.display = "block";
-  // 앱이 없으면 2초 뒤 스토어 안내가 남는다
   open.addEventListener("click", () => { setTimeout(() => { document.getElementById(/iPhone|iPad/.test(ua) ? "ios" : "android").style.display = "block"; }, 2000); });
 </script>
 </main>
